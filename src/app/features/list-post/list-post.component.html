@@ -34,15 +34,13 @@
         class="col-lg-5 p-3 d-flex flex-column align-items-center gap-1 text-center"
       >
         <span class="border rounded p-2" #content [contentEditable]="true">
-          <p *ngIf="includeFilters['title']">
-            {{ articleItem.title }} <br /><br />
-          </p>
+          <p *ngIf="includeFilters['title']">{{ articleItem.title }} <br /></p>
           <p *ngIf="includeFilters['description']">
-            {{ articleItem.description }} <br /><br />
+            {{ articleItem.description }} <br />
           </p>
 
           <p *ngIf="includeFilters['content']">
-            {{ articleItem.content }} <br /><br />
+            {{ articleItem.content }} <br />
           </p>
         </span>
         <div class="col-auto">
@@ -53,6 +51,7 @@
           >
             Post
           </button>
+          <p>{{ articleItem.publishedAt }}</p>
         </div>
       </div>
     </ng-template>

@@ -58,7 +58,6 @@ export class ListPostComponent {
     console.log(this.includeFilters);
   }
   postOnX(postContent: string) {
-    console.log(postContent);
     const payload = {
       text: postContent,
       apiKey: localStorage.getItem(Constants.xTwitterConsumerKey),
@@ -71,13 +70,11 @@ export class ListPostComponent {
     this.appService.postTweet(payload).subscribe({
       next: (data) => {
         this.utilEventEmitterService.isPending(false);
-
-        console.log('TWEET posted : ', data);
+        this.successMsg = 'Posted your tweet.';
       },
       error: (error) => {
         this.utilEventEmitterService.isPending(false);
-
-        console.log(error);
+        this.errorMsg = error.error?.message ?? Constants.APIError;
       },
     });
   }
